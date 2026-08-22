@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M Λ R K Λ Z — by M I K Λ R S H | Everything connects. All in one place.</title>
+  <meta name="description" content="MARKAZ by M I K Λ R S H — Master library and ecosystem for knowledge documents, enterprise applications, and personal tools. Everything connects. All in one place.">
+  <link rel="icon" type="image/jpeg" href="assets/markaz-logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&family=Syncopate:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Ambient background glow elements -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Top Header & Branding -->
+    <header class="header">
+      <div class="brand-group">
+        <div class="markaz-logo-container">
+          <img src="assets/markaz-logo.jpg" alt="MARKAZ Logo" class="markaz-logo-img">
+        </div>
+        <div class="brand-text-block">
+          <div class="brand-header-row">
+            <h1 class="brand-title">M Λ R K Λ Z</h1>
+            <span class="brand-byline">BY M I K Λ R S H</span>
+          </div>
+          <div class="brand-tagline-wrap">
+            <span class="tagline-gradient-bar"></span>
+            <p class="brand-tagline">Everything connects. All in one place.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Header Controls -->
+      <div class="header-actions">
+        <div class="time-display" id="timeDisplay" title="System Local Time">
+          <span class="time-dot"></span>
+          <span id="liveClock">--:--:--</span>
+        </div>
+
+        <button class="btn btn-icon" id="themeToggle" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+          <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button class="btn btn-primary" id="openAddModalBtn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+          </svg>
+          <span>Add New Tool</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Master Navigation Tabs -->
+    <nav class="library-nav" aria-label="MARKAZ Workspaces">
+      <button class="nav-tab active" data-tab="knowledge">
+        <div class="tab-icon-wrap knowledge-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+          </svg>
+        </div>
+        <div class="tab-text-group">
+          <span class="tab-main-label">Knowledge & Docs</span>
+          <span class="tab-sub-label">Learning & Reference Manuals</span>
+        </div>
+        <span class="tab-badge" id="badge-knowledge">0</span>
+      </button>
+
+      <button class="nav-tab" data-tab="work">
+        <div class="tab-icon-wrap work-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+        </div>
+        <div class="tab-text-group">
+          <span class="tab-main-label">Work Applications</span>
+          <span class="tab-sub-label">Enterprise & Operations Suite</span>
+        </div>
+        <span class="tab-badge" id="badge-work">0</span>
+      </button>
+
+      <button class="nav-tab" data-tab="personal">
+        <div class="tab-icon-wrap personal-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+        </div>
+        <div class="tab-text-group">
+          <span class="tab-main-label">Personal Apps</span>
+          <span class="tab-sub-label">Lifestyle & Private Utilities</span>
+        </div>
+        <span class="tab-badge" id="badge-personal">0</span>
+      </button>
+
+      <button class="nav-tab" data-tab="favorites">
+        <div class="tab-icon-wrap fav-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+          </svg>
+        </div>
+        <div class="tab-text-group">
+          <span class="tab-main-label">Starred Tools</span>
+          <span class="tab-sub-label">Quick Access Pins</span>
+        </div>
+        <span class="tab-badge" id="badge-favorites">0</span>
+      </button>
+    </nav>
+
+    <!-- Tab Banner / Hero Descriptor -->
+    <section class="section-banner" id="sectionBanner">
+      <div class="banner-content">
+        <div class="banner-badge" id="bannerBadge">📚 KNOWLEDGE & DOCUMENTATION</div>
+        <h2 class="banner-heading" id="bannerHeading">Knowledge & Learning Documents</h2>
+        <p class="banner-description" id="bannerDesc">
+          Curated knowledge repositories, learning guides, and technical reference documentation.
+        </p>
+      </div>
+
+      <!-- Search & Layout Controls for Active Tab -->
+      <div class="banner-controls">
+        <div class="search-box">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input 
+            type="text" 
+            id="searchInput" 
+            placeholder="Search in this section... (Press /)"
+            autocomplete="off"
+            spellcheck="false"
+          >
+          <div class="search-shortcut">
+            <kbd>/</kbd>
+          </div>
+          <button id="clearSearchBtn" class="clear-search-btn" title="Clear search" style="display: none;">✕</button>
+        </div>
+
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridViewBtn" title="Grid View" aria-label="Grid View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+          </button>
+          <button class="view-btn" id="listViewBtn" title="Compact List View" aria-label="List View">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="8" y1="6" x2="21" y2="6"></line>
+              <line x1="8" y1="12" x2="21" y2="12"></line>
+              <line x1="8" y1="18" x2="21" y2="18"></line>
+              <line x1="3" y1="6" x2="3.01" y2="6"></line>
+              <line x1="3" y1="12" x2="3.01" y2="12"></line>
+              <line x1="3" y1="18" x2="3.01" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content Container for Current Tab -->
+    <main class="main-content" id="mainContent">
+      <div id="appsContainer" class="apps-grid"></div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state" style="display: none;">
+        <div class="empty-icon" id="emptyIcon">🔍</div>
+        <h3 id="emptyTitle">No items in this section</h3>
+        <p id="emptySubtitle">Try adjusting your search or add a new entry to this category.</p>
+        <button class="btn btn-secondary" id="resetFilterBtn">Clear Search</button>
+      </div>
+    </main>
+
+    <!-- Footer Stats & Shortcuts -->
+    <footer class="footer">
+      <div class="footer-stats">
+        <span class="mikarsh-brand-tag">MARKAZ by M I K Λ R S H</span>
+        <span class="dot-separator">•</span>
+        <span id="totalAppsStat">7 library entries</span>
+        <span class="dot-separator">•</span>
+        <span>Everything connects. All in one place.</span>
+      </div>
+      <div class="quick-tip">
+        <span>Keyboard: <kbd>1</kbd>–<kbd>4</kbd> switch tabs &nbsp;|&nbsp; <kbd>/</kbd> search &nbsp;|&nbsp; <kbd>Esc</kbd> clear</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Add Custom Entry Modal -->
+  <div class="modal-overlay" id="addAppModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title">Register Tool in MARKAZ</h2>
+          <p class="modal-sub">Add a document, workspace tool or personal application to the MIKARSH ecosystem</p>
+        </div>
+        <button class="btn-close" id="closeAddModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <form id="addAppForm" class="modal-form">
+        <div class="form-group">
+          <label for="appNameInput">Tool / Resource Name *</label>
+          <input type="text" id="appNameInput" required placeholder="e.g. Analytics Portal" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="appUrlInput">Direct URL Link *</label>
+          <input type="url" id="appUrlInput" required placeholder="https://example.vercel.app/" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="appCategorySelect">Destination Workspace Section *</label>
+          <select id="appCategorySelect" required>
+            <option value="knowledge">📚 Knowledge & Learning Docs</option>
+            <option value="work">💼 Work Applications</option>
+            <option value="personal">👤 Personal Apps & Utilities</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="appDescInput">Summary / Description (Optional)</label>
+          <input type="text" id="appDescInput" placeholder="Brief summary of its purpose in MARKAZ...">
+        </div>
+        <div class="form-group">
+          <label for="appTagsInput">Tags (comma separated)</label>
+          <input type="text" id="appTagsInput" placeholder="e.g. Docs, Operations, Mikarsh">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancelAddBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save to MARKAZ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

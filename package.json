@@ -1,0 +1,20 @@
+{
+  "name": "markaz-by-mikarsh",
+  "version": "2.0.0",
+  "description": "MARKAZ by M I K Λ R S H — Everything connects. All in one place.",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "markaz",
+    "mikarsh",
+    "dashboard",
+    "portal",
+    "launchpad",
+    "workspace"
+  ],
+  "author": "Mikarsh",
+  "license": "MIT"
+}
